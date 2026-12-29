@@ -1,7 +1,7 @@
 """Un passage : annonce les nouvelles vidéos et accueille les nouveaux membres.
 Rien n'est stocké : le programme relit les salons pour savoir ce qui est déjà fait."""
 import datetime as dt, sys
-import accueil, videos
+import accueil, compteurs, videos
 
 MOI = '1587443662902792332'
 DEBUT = dt.datetime(2026, 12, 29, 12, 0, 1, tzinfo=dt.timezone.utc)   # rien d'antérieur n'est annoncé
@@ -34,6 +34,8 @@ def main():
         for u in l:
             if not ESSAI: accueil.accueillir(u)
     except Exception as e: ko = 1; print('Accueil : erreur', type(e).__name__, getattr(e, 'code', ''))
+    try: print('Compteurs à changer :', compteurs.mettre_a_jour(ESSAI))
+    except Exception as e: ko = 1; print('Compteurs : erreur', type(e).__name__, getattr(e, 'code', ''))
     return ko
 
 if __name__ == '__main__': sys.exit(main())
